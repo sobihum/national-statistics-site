@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indonesia in Numbers — National Statistics</title>
+<meta name="description" content="Indonesia's key national statistics in one place: population, GDP, prices, jobs, poverty and the provinces. Every figure with its source and year.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Indonesia in Numbers — back to top">
+      <span class="brand-mark" aria-hidden="true">ID</span>
+      <span class="brand-text"><strong>Indonesia in Numbers</strong><small>National statistics, plainly presented</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#economy">Economy</a>
+      <a href="#people">People</a>
+      <a href="#regions">Regions</a>
+      <a href="#labour">Labour</a>
+      <a href="#prices">Prices</a>
+      <a href="#sources">Data &amp; sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Official statistics &middot; Republic of Indonesia</p>
+      <h1>Indonesia in Numbers</h1>
+      <p class="lede">One page of the figures people actually look up: how many people live here, what the economy produces, what things cost, who has work, and how the 38 provinces compare. Every number carries its source and its year.</p>
+      <p class="hero-meta"><strong>38</strong> provinces &middot; <strong>17,508</strong> islands &middot; <strong>281.6 million</strong> people (2024) &middot; Data to 2024 &middot; Last updated 28 November 2026</p>
+
+      <div class="year-picker" id="overview">
+        <label for="yearSelect"><strong>Year in focus</strong><span>Pick a year — the headline cards, the focus summary and the charts follow it.</span></label>
+        <select id="yearSelect" aria-label="Year in focus"></select>
+        <p class="year-summary" id="yearSummary" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Headline indicators">
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <p class="source-note">Headline figures for the year in focus. Sources: BPS-Statistics Indonesia unless a card says otherwise.</p>
+  </section>
+
+  <section class="wrap chart-block">
+    <div class="section-head">
+      <h2>A decade in one chart</h2>
+      <p>Switch the measure. The highlighted year is the year in focus above.</p>
+    </div>
+    <div class="metric-switch" id="metricSwitch" role="group" aria-label="Choose the measure shown in the chart"></div>
+    <div class="chart-card">
+      <h3 id="mainChartTitle">Nominal GDP</h3>
+      <p class="chart-sub" id="mainChartSub"></p>
+      <div class="chart" id="mainChart"></div>
+      <p class="source-note" id="mainChartSource"></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="economy">
+    <div class="section-head">
+      <h2>Economy</h2>
+      <p>What Indonesia makes, and what it sells to the world.</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>Where GDP comes from, 2024</h3>
+        <p class="chart-sub">Share of nominal GDP by industry. Bars start at zero.</p>
+        <div class="chart" id="sectorChart"></div>
+        <p class="source-note">Source: BPS-Statistics Indonesia, national accounts, 2024.</p>
+      </div>
+      <div class="chart-card">
+        <h3>Trade with the world, 2024</h3>
+        <p class="chart-sub">Merchandise trade in current US dollars.</p>
+        <dl class="fact-list" id="tradeFacts"></dl>
+        <h4 class="mini-head">Biggest export groups</h4>
+        <div class="chart" id="exportChart"></div>
+        <p class="source-note">Source: World Bank, World Development Indicators, 2024; product shares from CEPII BACI reconciled customs data, 2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="people">
+    <div class="section-head">
+      <h2>People</h2>
+      <p>A young, urbanising population of 281.6 million (2024).</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>Population, 2015&ndash;2024</h3>
+        <p class="chart-sub">Mid-year population, millions of people.</p>
+        <div class="chart" id="populationChart"></div>
+        <p class="source-note">Source: BPS-Statistics Indonesia, mid-year population.</p>
+      </div>
+      <div class="fact-grid" id="peopleFacts"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="regions">
+    <div class="section-head">
+      <h2>Regions</h2>
+      <p>Java holds more than half the country. The ten largest provinces hold over two-thirds of all Indonesians.</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>Ten largest provinces by population</h3>
+        <p class="chart-sub">Mid-2025, millions of people. Bars start at zero.</p>
+        <div class="chart" id="provinceChart"></div>
+        <p class="source-note">Source: BPS-Statistics Indonesia, mid-year provincial estimates, 2025.</p>
+      </div>
+      <div class="chart-card">
+        <h3>Where people live</h3>
+        <p class="chart-sub">Population by island group, mid-2025.</p>
+        <dl class="fact-list" id="islandFacts"></dl>
+        <h4 class="mini-head">Richest provinces by output per person</h4>
+        <p class="chart-sub">GRDP per capita, 2024, million rupiah.</p>
+        <ol class="rank-list" id="grdpList"></ol>
+        <p class="source-note">Source: BPS-Statistics Indonesia, GRDP of Provinces by Industry 2021&ndash;2025. 2024 is preliminary.</p>
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="table-tools">
+        <label for="provinceSearch">Search provinces
+          <input type="search" id="provinceSearch" placeholder="Type a province, island or capital&hellip;" autocomplete="off">
+        </label>
+        <p class="table-hint">Tap a column heading to sort. <span id="provinceCount"></span></p>
+      </div>
+      <div class="table-scroll">
+        <table id="provinceTable">
+          <caption>Ten largest provinces — population, share and density</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="name">Province</button></th>
+              <th scope="col"><button type="button" data-sort="island">Island</button></th>
+              <th scope="col"><button type="button" data-sort="capital">Capital</button></th>
+              <th scope="col"><button type="button" data-sort="population">Population (mid-2025)</button></th>
+              <th scope="col"><button type="button" data-sort="share">Share of Indonesia</button></th>
+              <th scope="col"><button type="button" data-sort="density">Density (per km&sup2;)</button></th>
+            </tr>
+          </thead>
+          <tbody id="provinceTableBody"></tbody>
+        </table>
+      </div>
+      <p class="source-note">Source: BPS-Statistics Indonesia, mid-year provincial estimates, 2025. Shares are of the 2025 national mid-year population of 284.4 million.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="labour">
+    <div class="section-head">
+      <h2>Labour</h2>
+      <p>Unemployment is at its lowest in a decade — but most work is still informal.</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>Unemployment rate, 2015&ndash;2024</h3>
+        <p class="chart-sub">Open unemployment rate (TPT), August of each year, percent of the labour force.</p>
+        <div class="chart" id="unemploymentChart"></div>
+        <p class="source-note">Source: BPS-Statistics Indonesia, National Labour Force Survey (SAKERNAS).</p>
+      </div>
+      <div class="chart-card">
+        <h3>Where people work, 2024</h3>
+        <p class="chart-sub">Share of all workers by broad sector. Bars start at zero.</p>
+        <div class="chart" id="employmentChart"></div>
+        <p class="source-note">Source: CIA World Factbook, 2024 estimates.</p>
+        <h4 class="mini-head">Largest employers in detail</h4>
+        <p class="chart-sub">Share of all workers, August 2025.</p>
+        <dl class="fact-list" id="employmentDetail"></dl>
+        <p class="source-note">Source: BPS-Statistics Indonesia, SAKERNAS, August 2025.</p>
+      </div>
+    </div>
+    <div class="fact-grid" id="labourFacts"></div>
+  </section>
+
+  <section class="wrap" id="prices">
+    <div class="section-head">
+      <h2>Prices &amp; poverty</h2>
+      <p>Inflation fell to 1.57% in 2024, and poverty to its lowest level on record.</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>Inflation (CPI), 2015&ndash;2024</h3>
+        <p class="chart-sub">December year-on-year change in consumer prices, percent.</p>
+        <div class="chart" id="inflationChart"></div>
+        <p class="source-note">Source: BPS-Statistics Indonesia, Consumer Price Index. Bank Indonesia's target band is 1.5&ndash;3.5%.</p>
+      </div>
+      <div class="chart-card">
+        <h3>Poverty rate, 2015&ndash;2024</h3>
+        <p class="chart-sub">Share of the population below the national poverty line, September of each year, percent.</p>
+        <div class="chart" id="povertyChart"></div>
+        <p class="source-note">Source: BPS-Statistics Indonesia, National Socio-Economic Survey (SUSENAS).</p>
+      </div>
+    </div>
+    <div class="fact-grid" id="povertyFacts"></div>
+  </section>
+
+  <section class="wrap" id="sources">
+    <div class="section-head">
+      <h2>Data &amp; sources</h2>
+      <p>Every figure on this page comes from one of the datasets below. If two publishers disagree, this site says which one it uses and why — it never blends them into one number.</p>
+    </div>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <caption>All datasets used on this site</caption>
+          <thead>
+            <tr><th scope="col">Dataset</th><th scope="col">Coverage</th><th scope="col">Source</th><th scope="col">Notes</th></tr>
+          </thead>
+          <tbody id="datasetTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="notes-grid">
+      <div class="note-card">
+        <h3>Reading the numbers</h3>
+        <p>Indonesia's official statistics come from BPS-Statistics Indonesia. International series (World Bank, United Nations) republish BPS data or their own estimates — the two can differ slightly, for example the UN's 2024 population (283.5 million) against BPS's mid-year figure (281.6 million). This site uses the BPS figure for the national total and labels UN figures as UN figures.</p>
+      </div>
+      <div class="note-card">
+        <h3>What this site does not do</h3>
+        <p>It makes no forecasts and takes no editorial line. Figures are shown as published, with the year and the publisher beside them. Where a figure is preliminary — such as 2024 provincial GRDP — the page says so.</p>
+      </div>
+      <div class="note-card">
+        <h3>About this site</h3>
+        <p>Indonesia in Numbers is an independent presentation of public official statistics. It is not affiliated with BPS-Statistics Indonesia, the World Bank, the United Nations or the Government of Indonesia. All charts are drawn on this page from the data shown — no figure is fetched from anywhere else.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Indonesia in Numbers</strong> — national statistics, plainly presented.</p>
+    <p>Sources: BPS-Statistics Indonesia &middot; World Bank, World Development Indicators &middot; United Nations World Population Prospects 2024 &middot; CIA World Factbook &middot; IZA World of Labour &middot; CEPII BACI. Last updated 28 November 2026. Figures are as published by their sources and may be revised.</p>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
