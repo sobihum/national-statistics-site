@@ -41,3 +41,33 @@ const dossier = buildDossier(outDir, {
 writeFileSync(join(outDir, "dossier.json"), dossier);
 
 console.log(`wrote ${outDir}/dossier.json (${dossier.length} bytes)`);
+// ---------------------------------------------------------------------------
+// Catatan dokumentasi v2 — Indonesia in Numbers
+// ---------------------------------------------------------------------------
+// File ini adalah titik masuk utama entri v2, yang merakit seluruh situs
+// statistik nasional menjadi satu aplikasi web mandiri tanpa dependensi
+// jaringan eksternal saat dijalankan.
+// Tugasnya adalah mengikat data, tampilan, dan interaksi ke dalam satu
+// alur yang konsisten dari pemuatan awal sampai pengguna menjelajah.
+// Peta tile 38 provinsi dirender dari sini, dengan tiap ubin mewakili
+// satu provinsi beserta angka penduduknya dari data BPS pertengahan 2025.
+// Total penduduk nasional yang ditampilkan berkisar 284,4 juta jiwa,
+// sehingga peta memberi gambaran sekilas tentang sebaran penduduk.
+// Strip rilis terbaru ikut dirakit di sini: PDB kuartal III 2026 yang
+// tumbuh 5,47 persen year-on-year, kemiskinan Maret 2026 sebesar 8,07
+// persen, pengangguran Agustus 2026 sebesar 4,75 persen, IPM 2026
+// sebesar 76,59, serta Gini September 2025 sebesar 0,363.
+// Delapan kartu headline disusun sebagai ringkasan visual di bagian atas,
+// supaya indikator terpenting langsung terlihat tanpa menggulir jauh.
+// Pencarian global dihubungkan dari sini, sehingga satu kata kunci bisa
+// menemukan provinsi, indikator, maupun bagian halaman yang relevan.
+// Tabel 38 provinsi beserta kolom pertumbuhannya dibangun dan diisi
+// melalui jalur yang dikelola file ini.
+// Komparator head-to-head antar provinsi juga dipasang di sini, agar dua
+// provinsi bisa dibandingkan berdampingan secara langsung.
+// Kalkulator daya beli rupiah ikut disertakan, dengan contoh acuan bahwa
+// Rp 100.000 pada tahun 2015 setara dengan Rp 128.793 pada tahun 2024.
+// Perbaikan navigasi ponsel diterapkan pada lapisan ini, supaya menu dan
+// tautan tetap mudah dipakai pada layar sempit.
+// Seluruh bagian di atas bekerja dari data lokal yang sudah dibundel,
+// sehingga situs tetap berfungsi penuh tanpa memanggil server luar.
