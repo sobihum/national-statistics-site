@@ -5,10 +5,10 @@
 // site is its own files.
 
 import {
-  YEARS, LATEST_YEAR, SERIES, HEADLINE_CARDS, SECTOR_SHARES_2024,
-  EMPLOYMENT_BROAD_2024, EMPLOYMENT_DETAIL_2025, LABOUR_FACTS_2024,
-  PEOPLE_FACTS, TRADE_2024, PROVINCES_2025, GRDP_PER_CAPITA_2024,
-  ISLAND_TOTALS_2025, DATASETS,
+  YEARS, LATEST_YEAR, SERIES, HEADLINE_CARDS, STATIC_CARDS, LATEST_RELEASES,
+  SECTOR_SHARES_2024, EMPLOYMENT_BROAD_2024, EMPLOYMENT_DETAIL_2025,
+  LABOUR_FACTS_2024, PEOPLE_FACTS, TRADE_2024, PROVINCES_2025,
+  PROVINCES_ALL_2025, GRDP_PER_CAPITA_2024, ISLAND_TOTALS_2025, DATASETS,
 } from "./data.js";
 import { lineChart, yearBarChart, hbarChart, sparkline, PALETTE } from "./charts.js";
 
@@ -66,6 +66,16 @@ function deltaDirection(key, year) {
 function renderKpiCards(year) {
   const grid = $("kpiGrid");
   grid.innerHTML = HEADLINE_CARDS.map((card) => {
+    if (card.format === "static") {
+      const c = STATIC_CARDS[card.key];
+      return `<article class="kpi-card">
+      <h3>${c.label}</h3>
+      <p class="kpi-value">${c.big}</p>
+      <p class="kpi-unit">${c.unit}</p>
+      <p class="kpi-delta ${c.deltaTone}">${c.delta}</p>
+      <p class="kpi-source">Source: ${c.source}</p>
+    </article>`;
+    }
     const s = SERIES[card.key];
     const v = s.values[year];
     const f = CARD_FORMAT[card.key];
@@ -82,6 +92,18 @@ function renderKpiCards(year) {
       <p class="kpi-source">Source: ${s.source}</p>
     </article>`;
   }).join("");
+}
+
+// --- Latest releases ------------------------------------------------------
+
+function renderLatest() {
+  $("releaseGrid").innerHTML = LATEST_RELEASES.map((r) => `
+    <article class="fact-card release-card">
+      <h3>${r.label}</h3>
+      <p class="fact-value">${r.value}</p>
+      <p class="fact-detail">${r.detail}</p>
+      <p class="fact-source">Source: ${r.source}</p>
+    </article>`).join("");
 }
 
 function yearSummary(year) {
@@ -165,13 +187,6 @@ function renderSectionCharts() {
     highlightYear: currentYear,
     colour: PALETTE.blue,
     ariaLabel: "Population by year, 2015 to 2024",
-  });
-  $("provinceChart").innerHTML = hbarChart({
-    rows: PROVINCES_2025.map((p) => ({ label: p.name, value: p.population / 1000000 })),
-    format: (v) => v.toFixed(1),
-    unit: "million people",
-    colour: PALETTE.teal,
-    ariaLabel: "Ten largest provinces by population, mid-2025",
   });
   $("employmentChart").innerHTML = hbarChart({
     rows: EMPLOYMENT_BROAD_2024.map((r) => ({ label: r.sector, value: r.share })),
@@ -259,7 +274,7 @@ let sortDir = -1;
 let searchTerm = "";
 
 function provinceRows() {
-  let rows = PROVINCES_2025.filter((p) => {
+  let rows = PROVINCES_ALL_2025.filter((p) => {
     if (!searchTerm) return true;
     const hay = `${p.name} ${p.island} ${p.capital}`.toLowerCase();
     return hay.includes(searchTerm);
@@ -271,6 +286,7 @@ function provinceRows() {
     population: (a, b) => a.population - b.population,
     share: (a, b) => a.share - b.share,
     density: (a, b) => a.density - b.density,
+    growth: (a, b) => a.growth - b.growth,
   }[sortKey];
   rows = [...rows].sort((a, b) => cmp(a, b) * sortDir);
   return rows;
@@ -284,10 +300,11 @@ function renderProvinceTable() {
       <td>${p.island}</td>
       <td>${p.capital}</td>
       <td class="num">${fmtInt(p.population)}</td>
-      <td class="num">${p.share.toFixed(1)}%</td>
+      <td class="num">${p.share.toFixed(2)}%</td>
       <td class="num">${fmtInt(p.density)}</td>
-    </tr>`).join("") || `<tr><td colspan="6">No province matches “${searchTerm}”.</td></tr>`;
-  $("provinceCount").textContent = `Showing ${rows.length} of ${PROVINCES_2025.length} provinces.`;
+      <td class="num">${p.growth.toFixed(2)}%</td>
+    </tr>`).join("") || `<tr><td colspan="7">No province matches “${searchTerm}”.</td></tr>`;
+  $("provinceCount").textContent = `Showing ${rows.length} of ${PROVINCES_ALL_2025.length} provinces.`;
   document.querySelectorAll("#provinceTable th button").forEach((b) => {
     const active = b.dataset.sort === sortKey;
     b.setAttribute("aria-sort", active ? (sortDir === 1 ? "ascending" : "descending") : "none");
@@ -307,6 +324,192 @@ function initProvinceTable() {
   $("provinceSearch").addEventListener("input", (e) => {
     searchTerm = e.target.value.trim().toLowerCase();
     renderProvinceTable();
+  });
+}
+
+// --- Tile map: all 38 provinces ------------------------------------------
+
+const TILE_MEASURES = [
+  { key: "population", label: "Population", value: (p) => p.population, format: (p) => (p.population / 1000000).toFixed(1) + "m", bands: [1000000, 3000000, 6000000, 15000000], legend: "Fewer than 1m · 1–3m · 3–6m · 6–15m · over 15m people" },
+  { key: "share", label: "Share of Indonesia", value: (p) => p.share, format: (p) => p.share.toFixed(2) + "%", bands: [1, 2, 4, 15], legend: "Under 1% · 1–2% · 2–4% · 4–15% · over 15% of Indonesia" },
+  { key: "density", label: "Density", value: (p) => p.density, format: (p) => fmtInt(p.density) + "/km²", bands: [50, 200, 500, 1500], legend: "Under 50 · 50–200 · 200–500 · 500–1,500 · over 1,500 people per km²" },
+];
+const TILE_SHADES = ["#dcebe7", "#a8cfc6", "#5da79b", "#0b6e6e", "#0a3d3d"];
+let tileMeasure = "population";
+let tileIsland = "All islands";
+let selectedTile = null;
+
+function tileBand(value, bands) {
+  let band = 0;
+  for (const edge of bands) if (value >= edge) band++;
+  return band;
+}
+
+function renderTileMap() {
+  const m = TILE_MEASURES.find((x) => x.key === tileMeasure);
+  const shown = PROVINCES_ALL_2025.filter((p) => tileIsland === "All islands" || p.island === tileIsland);
+  $("tileMap").innerHTML = shown.map((p) => {
+    const band = tileBand(m.value(p), m.bands);
+    const active = selectedTile === p.name;
+    return `<button type="button" class="tile${active ? " active" : ""}" data-province="${p.name}" title="${p.name} — ${m.format(p)}" style="grid-column:${p.col};grid-row:${p.row};background:${TILE_SHADES[band]};color:${band >= 3 ? "#fff" : "#16302b"}"><span class="tile-code">${p.code}</span><span class="tile-value">${m.format(p)}</span></button>`;
+  }).join("");
+  $("tileLegend").textContent = "Darker squares hold more: " + m.legend + ".";
+  document.querySelectorAll("#tileMeasureSwitch button").forEach((b) => {
+    const on = b.dataset.measure === tileMeasure;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("#islandFilter button").forEach((b) => {
+    const on = b.dataset.island === tileIsland;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function inspectProvince(p) {
+  selectedTile = p.name;
+  $("tileInspector").innerHTML = `<strong>${p.name}</strong> (${p.code}) — capital ${p.capital}, ${p.island}. Population ${fmtInt(p.population)} (${p.share.toFixed(2)}% of Indonesia), density ${fmtInt(p.density)} people per km², growing ${p.growth.toFixed(2)}% a year.`;
+  renderTileMap();
+}
+
+function initTileMap() {
+  $("tileMeasureSwitch").innerHTML = TILE_MEASURES.map((m) =>
+    `<button type="button" data-measure="${m.key}" aria-pressed="${m.key === tileMeasure}">${m.label}</button>`).join("");
+  const islands = ["All islands", ...new Set(PROVINCES_ALL_2025.map((p) => p.island))];
+  $("islandFilter").innerHTML = islands.map((i) =>
+    `<button type="button" data-island="${i}" aria-pressed="${i === tileIsland}">${i}</button>`).join("");
+  $("tileMeasureSwitch").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-measure]");
+    if (!b) return;
+    tileMeasure = b.dataset.measure;
+    renderTileMap();
+  });
+  $("islandFilter").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-island]");
+    if (!b) return;
+    tileIsland = b.dataset.island;
+    renderTileMap();
+  });
+  $("tileMap").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-province]");
+    if (!b) return;
+    const p = PROVINCES_ALL_2025.find((x) => x.name === b.dataset.province);
+    if (p) inspectProvince(p);
+  });
+  renderTileMap();
+}
+
+// --- Province head-to-head comparator --------------------------------------
+
+function compareRow(label, a, b, format) {
+  const better = a === b ? -1 : a > b ? 0 : 1;
+  const cell = (v, i) => `<td class="num"${better === i ? ' style="font-weight:700;color:var(--teal)"' : ""}>${format(v)}</td>`;
+  return `<tr><th scope="row">${label}</th>${cell(a, 0)}${cell(b, 1)}</tr>`;
+}
+
+function renderCompare() {
+  const a = PROVINCES_ALL_2025.find((p) => p.name === $("compareA").value);
+  const b = PROVINCES_ALL_2025.find((p) => p.name === $("compareB").value);
+  if (!a || !b) return;
+  $("compareHeadA").textContent = a.name;
+  $("compareHeadB").textContent = b.name;
+  $("compareTableBody").innerHTML =
+    compareRow("Population", a.population, b.population, (v) => fmtInt(v)) +
+    compareRow("Share of Indonesia", a.share, b.share, (v) => v.toFixed(2) + "%") +
+    compareRow("Density (per km²)", a.density, b.density, (v) => fmtInt(v)) +
+    compareRow("Growth (% per year)", a.growth, b.growth, (v) => v.toFixed(2) + "%") +
+    `<tr><th scope="row">Capital</th><td>${a.capital}</td><td>${b.capital}</td></tr>
+     <tr><th scope="row">Island</th><td>${a.island}</td><td>${b.island}</td></tr>`;
+}
+
+function initCompare() {
+  const options = PROVINCES_ALL_2025.map((p) => `<option value="${p.name}">${p.name}</option>`).join("");
+  $("compareA").innerHTML = options;
+  $("compareB").innerHTML = options;
+  $("compareA").value = "West Java";
+  $("compareB").value = "East Java";
+  $("compareA").addEventListener("change", renderCompare);
+  $("compareB").addEventListener("change", renderCompare);
+  renderCompare();
+}
+
+// --- Rupiah purchasing-power calculator ------------------------------------
+
+function chainedCpiFactor(fromYear, toYear) {
+  let factor = 1;
+  for (let y = fromYear + 1; y <= toYear; y++) factor *= 1 + SERIES.inflation.values[y] / 100;
+  return factor;
+}
+
+function runCalculator() {
+  const amount = Math.max(0, Number($("calcAmount").value) || 0);
+  const from = Number($("calcFrom").value);
+  const to = Number($("calcTo").value);
+  if (from >= to) {
+    $("calcResult").textContent = "Pick a later “to” year than the “from” year.";
+    return;
+  }
+  const factor = chainedCpiFactor(from, to);
+  const result = Math.round(amount * factor);
+  $("calcResult").innerHTML = `<strong>Rp ${fmtInt(result)}</strong> — what Rp ${fmtInt(amount)} in ${from} buys in ${to} (prices rose ${((factor - 1) * 100).toFixed(1)}% in between).`;
+}
+
+function initCalculator() {
+  const years = YEARS.map((y) => `<option value="${y}">${y}</option>`).join("");
+  $("calcFrom").innerHTML = years;
+  $("calcTo").innerHTML = years;
+  $("calcFrom").value = "2015";
+  $("calcTo").value = "2024";
+  $("calcButton").addEventListener("click", runCalculator);
+  runCalculator();
+}
+
+// --- Global search ----------------------------------------------------------
+
+const SEARCH_INDEX = [
+  ...Object.values(SERIES).map((s) => ({ label: s.label, hint: "Indicator, 2015–2024", keywords: s.label.toLowerCase(), target: "#overview" })),
+  { label: "Latest releases — newest figures to November 2026", hint: "GDP growth, poverty, unemployment, HDI, Gini", keywords: "latest releases newest gdp growth poverty unemployment hdi gini 2025 2026", target: "#latest" },
+  { label: "Economy — GDP by industry and trade", hint: "Sectors, exports, imports", keywords: "economy gdp industry trade exports imports manufacturing agriculture", target: "#economy" },
+  { label: "People — population, life expectancy, fertility", hint: "Demographics", keywords: "people population life expectancy fertility median age urban literacy internet hdi", target: "#people" },
+  { label: "Regions — tile map of all 38 provinces", hint: "Provinces, islands, density", keywords: "regions provinces map tile island density grdp", target: "#regions" },
+  { label: "Labour — unemployment and employment", hint: "Jobs, informal work", keywords: "labour labor unemployment jobs employment informal youth female", target: "#labour" },
+  { label: "Prices & poverty — inflation and the poverty line", hint: "CPI, poverty", keywords: "prices poverty inflation cpi poverty line urban rural", target: "#prices" },
+  { label: "Tools — rupiah purchasing-power calculator", hint: "What money was worth", keywords: "tools calculator rupiah purchasing power worth inflation", target: "#tools" },
+  { label: "Data & sources — every dataset", hint: "Sources and notes", keywords: "data sources datasets methodology notes bps world bank un", target: "#sources" },
+  ...PROVINCES_ALL_2025.map((p) => ({ label: `${p.name} — ${fmtInt(p.population)} people, ${p.island}`, hint: `Capital ${p.capital} · ${p.share.toFixed(2)}% of Indonesia`, keywords: `${p.name.toLowerCase()} ${p.capital.toLowerCase()} ${p.island.toLowerCase()} province`, target: "#regions", province: p.name })),
+];
+
+function initGlobalSearch() {
+  const input = $("globalSearch");
+  const box = $("searchResults");
+  function close() { box.innerHTML = ""; box.classList.remove("open"); }
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) { close(); return; }
+    const hits = SEARCH_INDEX.filter((x) => x.keywords.includes(q)).slice(0, 6);
+    if (!hits.length) {
+      box.innerHTML = `<div class="search-empty" role="option">No figure matches “${input.value.trim()}”.</div>`;
+    } else {
+      box.innerHTML = hits.map((h, i) =>
+        `<button type="button" role="option" data-target="${h.target}" data-province="${h.province || ""}">${h.label}<span>${h.hint}</span></button>`).join("");
+    }
+    box.classList.add("open");
+  });
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-target]");
+    if (!b) return;
+    if (b.dataset.province) {
+      searchTerm = b.dataset.province.toLowerCase();
+      $("provinceSearch").value = b.dataset.province;
+      renderProvinceTable();
+      inspectProvince(PROVINCES_ALL_2025.find((p) => p.name === b.dataset.province));
+    }
+    document.querySelector(b.dataset.target)?.scrollIntoView({ behavior: "smooth" });
+    close();
+  });
+  input.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-bar")) close();
   });
 }
 
@@ -345,6 +548,11 @@ function init() {
   renderMetricSwitch();
   renderFacts();
   renderSectionCharts();
+  renderLatest();
+  initTileMap();
+  initCompare();
+  initCalculator();
+  initGlobalSearch();
   initProvinceTable();
   renderProvinceTable();
   renderYear();

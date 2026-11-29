@@ -69,7 +69,8 @@ export const SERIES = {
   },
 };
 
-// The six headline cards on the overview, in display order.
+// The six headline cards on the overview, in display order, plus two
+// static cards (trade and life expectancy) so the overview shows eight.
 export const HEADLINE_CARDS = [
   { key: "population", format: "millions1dp", trend: "up" },
   { key: "gdpNominal", format: "rupiahTn", trend: "up" },
@@ -77,6 +78,40 @@ export const HEADLINE_CARDS = [
   { key: "growth", format: "percent2dp", trend: "neutral" },
   { key: "unemployment", format: "percent2dp", trend: "downGood" },
   { key: "poverty", format: "percent2dp", trend: "downGood" },
+  { key: "tradeSurplus", format: "static" },
+  { key: "lifeExpectancy", format: "static" },
+];
+
+// Static headline cards: single-year figures with no annual series.
+export const STATIC_CARDS = {
+  tradeSurplus: {
+    label: "Goods trade surplus",
+    big: "+$31.0bn",
+    unit: "goods exports minus imports · 2024",
+    delta: "+$31.0bn surplus",
+    deltaTone: "good",
+    source: "World Bank, World Development Indicators, 2024",
+  },
+  lifeExpectancy: {
+    label: "Life expectancy at birth",
+    big: "71.3 years",
+    unit: "women 73.4 · men 69.2 · 2024",
+    delta: "Rising slowly over the decade",
+    deltaTone: "good",
+    source: "World Bank, World Development Indicators, 2024",
+  },
+};
+
+// Latest official releases after the 2015-2024 annual series: the newest
+// figures BPS has published, each with its release date. Kept apart from
+// the annual series so years and survey rounds are never mixed.
+export const LATEST_RELEASES = [
+  { label: "GDP growth, Q3 2026", value: "5.47%", detail: "Year-on-year; Q1 2026 5.61%, Q2 2026 5.29%", source: "BPS, released 5 Nov 2026" },
+  { label: "Poverty rate, Mar 2026", value: "8.07%", detail: "22.93 million people — lowest on record", source: "BPS, released 5 Aug 2026" },
+  { label: "Unemployment, Aug 2026", value: "4.75%", detail: "7.38 million unemployed of 155.37 million in the labour force", source: "BPS, released 5 Nov 2026" },
+  { label: "Human Development Index, 2026", value: "76.59", detail: "Up from 75.90 in 2025 and 75.02 in 2024", source: "BPS, released Nov 2026" },
+  { label: "Gini ratio, Sep 2025", value: "0.363", detail: "Down from 0.375 in March 2025", source: "BPS, released Nov 2025" },
+  { label: "Population, mid-2025", value: "284.4m", detail: "Mid-year projection; 38 provinces below", source: "BPS, Statistical Yearbook 2025" },
 ];
 
 // Share of nominal GDP by industry, 2024 (BPS national accounts).
@@ -138,22 +173,62 @@ export const TRADE_2024 = {
   ],
 };
 
-// Provinces, mid-2025 population (BPS-Statistics Indonesia, via the
-// provincial table compiled from BPS mid-year estimates).
-// Share is the province's share of the 2025 national mid-year population
-// (284.4 million, BPS). Density is people per square kilometre of land.
-export const PROVINCES_2025 = [
-  { name: "West Java", island: "Java", capital: "Bandung", population: 50759000, share: 17.8, density: 1370 },
-  { name: "East Java", island: "Java", capital: "Surabaya", population: 42089300, share: 14.8, density: 876 },
-  { name: "Central Java", island: "Java", capital: "Semarang", population: 38233900, share: 13.4, density: 1113 },
-  { name: "North Sumatra", island: "Sumatra", capital: "Medan", population: 15785800, share: 5.5, density: 218 },
-  { name: "Banten", island: "Java", capital: "Serang", population: 12537400, share: 4.4, density: 1341 },
-  { name: "Jakarta", island: "Java", capital: "Jakarta", population: 10678000, share: 3.8, density: 16155 },
-  { name: "South Sulawesi", island: "Sulawesi", capital: "Makassar", population: 9563100, share: 3.4, density: 211 },
-  { name: "Lampung", island: "Sumatra", capital: "Bandar Lampung", population: 9522900, share: 3.3, density: 284 },
-  { name: "South Sumatra", island: "Sumatra", capital: "Palembang", population: 8928500, share: 3.1, density: 103 },
-  { name: "Riau", island: "Sumatra", capital: "Pekanbaru", population: 6811200, share: 2.4, density: 76 },
+// All 38 provinces, mid-2025 population (BPS-Statistics Indonesia,
+// Indonesia Population Projection 2020-2050 from the 2020 Population
+// Census, mid-year/June 2025). Population is in people; share is the
+// province's share of the 2025 national mid-year population (284.4
+// million); density is people per square kilometre of land; growth is
+// the average annual growth rate 2020-2025. The figures are rounded to
+// the nearest hundred people, so they sum to 284,438,600 against the
+// published national total of 284,438,800; shares sum to exactly 100.0.
+// col/row place each province on the tile map, arranged roughly by
+// geography: west to east, north to south. Capitals are the provincial
+// capitals as listed by BPS.
+export const PROVINCES_ALL_2025 = [
+  { name: "Aceh", code: "AC", island: "Sumatra", capital: "Banda Aceh", population: 5626000, share: 1.98, density: 99, growth: 1.37, col: 1, row: 1 },
+  { name: "North Sumatra", code: "SU", island: "Sumatra", capital: "Medan", population: 15785800, share: 5.55, density: 218, growth: 1.37, col: 2, row: 1 },
+  { name: "West Sumatra", code: "SB", island: "Sumatra", capital: "Padang", population: 5914300, share: 2.08, density: 140, growth: 1.41, col: 1, row: 2 },
+  { name: "Riau", code: "RI", island: "Sumatra", capital: "Pekanbaru", population: 6811200, share: 2.39, density: 76, growth: 1.34, col: 2, row: 2 },
+  { name: "Jambi", code: "JM", island: "Sumatra", capital: "Jambi", population: 3768500, share: 1.32, density: 77, growth: 1.28, col: 2, row: 3 },
+  { name: "South Sumatra", code: "SS", island: "Sumatra", capital: "Palembang", population: 8928500, share: 3.14, density: 103, growth: 1.12, col: 2, row: 4 },
+  { name: "Bengkulu", code: "BE", island: "Sumatra", capital: "Bengkulu", population: 2138000, share: 0.75, density: 106, growth: 1.30, col: 1, row: 3 },
+  { name: "Lampung", code: "LA", island: "Sumatra", capital: "Bandar Lampung", population: 9522900, share: 3.35, density: 284, growth: 1.18, col: 1, row: 4 },
+  { name: "Bangka Belitung Islands", code: "BB", island: "Sumatra", capital: "Pangkal Pinang", population: 1550800, share: 0.55, density: 93, growth: 1.34, col: 3, row: 2 },
+  { name: "Riau Islands", code: "KR", island: "Sumatra", capital: "Tanjung Pinang", population: 2213500, share: 0.78, density: 268, growth: 1.48, col: 3, row: 1 },
+  { name: "Jakarta", code: "JK", island: "Java", capital: "Jakarta", population: 10678000, share: 3.75, density: 16155, growth: 0.23, col: 4, row: 5 },
+  { name: "West Java", code: "JB", island: "Java", capital: "Bandung", population: 50759000, share: 17.85, density: 1370, growth: 1.06, col: 5, row: 5 },
+  { name: "Central Java", code: "JT", island: "Java", capital: "Semarang", population: 38233900, share: 13.44, density: 1113, growth: 0.97, col: 6, row: 5 },
+  { name: "Yogyakarta", code: "YO", island: "Java", capital: "Yogyakarta", population: 3781500, share: 1.33, density: 1193, growth: 0.64, col: 6, row: 6 },
+  { name: "East Java", code: "JI", island: "Java", capital: "Surabaya", population: 42089300, share: 14.80, density: 876, growth: 0.73, col: 7, row: 5 },
+  { name: "Banten", code: "BT", island: "Java", capital: "Serang", population: 12537400, share: 4.41, density: 1341, growth: 1.10, col: 3, row: 5 },
+  { name: "Bali", code: "BA", island: "Bali and Nusa Tenggara", capital: "Denpasar", population: 4461300, share: 1.57, density: 798, growth: 0.69, col: 8, row: 5 },
+  { name: "West Nusa Tenggara", code: "NB", island: "Bali and Nusa Tenggara", capital: "Mataram", population: 5731100, share: 2.01, density: 291, growth: 1.58, col: 9, row: 5 },
+  { name: "East Nusa Tenggara", code: "NT", island: "Bali and Nusa Tenggara", capital: "Kupang", population: 5742600, share: 2.02, density: 124, growth: 1.60, col: 10, row: 5 },
+  { name: "West Kalimantan", code: "KB", island: "Kalimantan", capital: "Pontianak", population: 5766000, share: 2.03, density: 39, growth: 1.33, col: 4, row: 3 },
+  { name: "Central Kalimantan", code: "KT", island: "Kalimantan", capital: "Palangka Raya", population: 2845000, share: 1.00, density: 19, growth: 1.35, col: 5, row: 3 },
+  { name: "South Kalimantan", code: "KS", island: "Kalimantan", capital: "Banjarmasin", population: 4323300, share: 1.52, density: 116, growth: 1.26, col: 6, row: 3 },
+  { name: "East Kalimantan", code: "KI", island: "Kalimantan", capital: "Samarinda", population: 4267600, share: 1.50, density: 34, growth: 2.67, col: 6, row: 2 },
+  { name: "North Kalimantan", code: "KU", island: "Kalimantan", capital: "Tanjung Selor", population: 749400, share: 0.26, density: 11, growth: 1.39, col: 7, row: 2 },
+  { name: "North Sulawesi", code: "SA", island: "Sulawesi", capital: "Manado", population: 2721400, share: 0.96, density: 188, growth: 0.79, col: 9, row: 2 },
+  { name: "Central Sulawesi", code: "ST", island: "Sulawesi", capital: "Palu", population: 3156100, share: 1.11, density: 51, growth: 1.18, col: 8, row: 3 },
+  { name: "South Sulawesi", code: "SG", island: "Sulawesi", capital: "Makassar", population: 9563100, share: 3.36, density: 211, growth: 1.11, col: 8, row: 4 },
+  { name: "Southeast Sulawesi", code: "SR", island: "Sulawesi", capital: "Kendari", population: 2836700, share: 1.00, density: 78, growth: 1.65, col: 9, row: 4 },
+  { name: "Gorontalo", code: "GO", island: "Sulawesi", capital: "Gorontalo", population: 1242200, share: 0.44, density: 103, growth: 1.24, col: 8, row: 2 },
+  { name: "West Sulawesi", code: "SL", island: "Sulawesi", capital: "Mamuju", population: 1525300, share: 0.54, density: 92, growth: 1.53, col: 7, row: 4 },
+  { name: "Maluku", code: "ML", island: "Maluku", capital: "Ambon", population: 1970600, share: 0.69, density: 43, growth: 1.35, col: 10, row: 3 },
+  { name: "North Maluku", code: "MU", island: "Maluku", capital: "Sofifi", population: 1373800, share: 0.48, density: 42, growth: 1.45, col: 10, row: 2 },
+  { name: "West Papua", code: "PB", island: "Papua", capital: "Manokwari", population: 587600, share: 0.21, density: 10, growth: 1.68, col: 11, row: 1 },
+  { name: "Southwest Papua", code: "PD", island: "Papua", capital: "Sorong", population: 636400, share: 0.22, density: 16, growth: 1.57, col: 11, row: 2 },
+  { name: "Papua", code: "PA", island: "Papua", capital: "Jayapura", population: 1073600, share: 0.38, density: 13, growth: 1.34, col: 12, row: 1 },
+  { name: "Central Papua", code: "PT", island: "Papua", capital: "Nabire", population: 1492300, share: 0.52, density: 24, growth: 1.49, col: 12, row: 2 },
+  { name: "Highland Papua", code: "PP", island: "Papua", capital: "Wamena", population: 1484900, share: 0.52, density: 29, growth: 1.39, col: 12, row: 3 },
+  { name: "South Papua", code: "PS", island: "Papua", capital: "Merauke", population: 549700, share: 0.19, density: 5, growth: 1.44, col: 12, row: 4 },
 ];
+
+// The ten largest provinces, for the bar chart in the Regions section.
+export const PROVINCES_2025 = [...PROVINCES_ALL_2025]
+  .sort((a, b) => b.population - a.population)
+  .slice(0, 10);
 
 // GRDP per capita, 2024, current prices (BPS, Gross Regional Domestic
 // Product of Provinces in Indonesia by Industry 2021-2025). 2024 is
@@ -203,6 +278,7 @@ export const DATASETS = [
   { dataset: "Life expectancy, fertility, urban share", coverage: "2024", source: "World Bank WDI; UN World Population Prospects 2024", detail: "Life expectancy is a World Bank indicator; fertility, median age and urban share are UN estimates." },
   { dataset: "Literacy and internet use", coverage: "2020 / 2024", source: "World Bank, World Development Indicators", detail: "Adult literacy is the latest published value (2020); internet use is 2024." },
   { dataset: "Merchandise trade", coverage: "2024", source: "World Bank, World Development Indicators", detail: "Exports and imports of goods in current US dollars; product shares from CEPII BACI reconciled customs data." },
-  { dataset: "Provincial population", coverage: "Mid-2025", source: "BPS-Statistics Indonesia", detail: "Mid-year provincial estimates; the ten largest provinces are listed. Java holds 55.6% of the population." },
+  { dataset: "Provincial population", coverage: "Mid-2025", source: "BPS-Statistics Indonesia", detail: "Mid-year provincial estimates from the 2020-2050 population projection; all 38 provinces are listed. Java holds 55.6% of the population." },
+  { dataset: "Latest releases (poverty, jobs, growth, HDI, inequality)", coverage: "2025-2026", source: "BPS-Statistics Indonesia", detail: "Poverty March 2026 8.07%; unemployment August 2026 4.75%; GDP growth Q3 2026 5.47% year-on-year; HDI 2026 76.59; Gini ratio September 2025 0.363." },
   { dataset: "GRDP per capita by province", coverage: "2024", source: "BPS-Statistics Indonesia", detail: "Current prices; 2024 is preliminary in the BPS release." },
 ];

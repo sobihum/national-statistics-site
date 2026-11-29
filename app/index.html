@@ -16,11 +16,13 @@
     </a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#overview">Overview</a>
+      <a href="#latest">Latest</a>
       <a href="#economy">Economy</a>
       <a href="#people">People</a>
       <a href="#regions">Regions</a>
       <a href="#labour">Labour</a>
       <a href="#prices">Prices</a>
+      <a href="#tools">Tools</a>
       <a href="#sources">Data &amp; sources</a>
     </nav>
   </div>
@@ -32,7 +34,15 @@
       <p class="eyebrow">Official statistics &middot; Republic of Indonesia</p>
       <h1>Indonesia in Numbers</h1>
       <p class="lede">One page of the figures people actually look up: how many people live here, what the economy produces, what things cost, who has work, and how the 38 provinces compare. Every number carries its source and its year.</p>
-      <p class="hero-meta"><strong>38</strong> provinces &middot; <strong>17,508</strong> islands &middot; <strong>281.6 million</strong> people (2024) &middot; Data to 2024 &middot; Last updated 28 November 2026</p>
+      <p class="hero-meta"><strong>38</strong> provinces &middot; <strong>17,508</strong> islands &middot; <strong>284.4 million</strong> people (mid-2025) &middot; Annual data to 2024 &middot; Latest releases to November 2026 &middot; Last updated 29 November 2026</p>
+
+      <div class="search-bar">
+        <label for="globalSearch">Find a figure
+          <input type="search" id="globalSearch" placeholder="Try inflation, poverty, GDP, a province&hellip;" autocomplete="off" aria-describedby="searchHint">
+        </label>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Matching figures"></div>
+        <p class="search-hint" id="searchHint">Search every indicator and province on this page — pick a match to jump to it.</p>
+      </div>
 
       <div class="year-picker" id="overview">
         <label for="yearSelect"><strong>Year in focus</strong><span>Pick a year — the headline cards, the focus summary and the charts follow it.</span></label>
@@ -45,6 +55,15 @@
   <section class="wrap" aria-label="Headline indicators">
     <div class="kpi-grid" id="kpiGrid"></div>
     <p class="source-note">Headline figures for the year in focus. Sources: BPS-Statistics Indonesia unless a card says otherwise.</p>
+  </section>
+
+  <section class="wrap" id="latest">
+    <div class="section-head">
+      <h2>Latest releases</h2>
+      <p>The newest figures BPS has published since the annual series ends — each with its release date.</p>
+    </div>
+    <div class="release-grid" id="releaseGrid"></div>
+    <p class="source-note">These sit apart from the 2015–2024 annual series above so that survey rounds and reference periods are never mixed into one number.</p>
   </section>
 
   <section class="wrap chart-block">
@@ -87,7 +106,7 @@
   <section class="wrap" id="people">
     <div class="section-head">
       <h2>People</h2>
-      <p>A young, urbanising population of 281.6 million (2024).</p>
+      <p>A young, urbanising population of 284.4 million (mid-2025).</p>
     </div>
     <div class="two-col">
       <div class="chart-card">
@@ -103,14 +122,38 @@
   <section class="wrap" id="regions">
     <div class="section-head">
       <h2>Regions</h2>
-      <p>Java holds more than half the country. The ten largest provinces hold over two-thirds of all Indonesians.</p>
+      <p>Java holds more than half the country. Every one of the 38 provinces is one square on the map below.</p>
+    </div>
+    <div class="map-card">
+      <h3>Where Indonesians live — tile map of all 38 provinces</h3>
+      <p class="chart-sub">Mid-2025 population. Each square is one province, placed roughly where it sits on the map. Switch the measure, filter by island, or tap a square to inspect it.</p>
+      <div class="metric-switch" id="tileMeasureSwitch" role="group" aria-label="Choose the measure shown on the tile map"></div>
+      <div class="metric-switch island-filter" id="islandFilter" role="group" aria-label="Filter the tile map by island"></div>
+      <div class="tile-map" id="tileMap" role="group" aria-label="Tile map of Indonesia's 38 provinces"></div>
+      <p class="tile-legend" id="tileLegend"></p>
+      <p class="tile-inspector" id="tileInspector" aria-live="polite">Tap any province above to see its figures here.</p>
+      <p class="source-note">Source: BPS-Statistics Indonesia, Indonesia Population Projection 2020–2050 (2020 Census base), mid-year 2025. Provincial figures are rounded; they sum to 284,438,600 against the published national total of 284,438,800.</p>
     </div>
     <div class="two-col">
       <div class="chart-card">
-        <h3>Ten largest provinces by population</h3>
-        <p class="chart-sub">Mid-2025, millions of people. Bars start at zero.</p>
-        <div class="chart" id="provinceChart"></div>
-        <p class="source-note">Source: BPS-Statistics Indonesia, mid-year provincial estimates, 2025.</p>
+        <h3>Compare two provinces</h3>
+        <p class="chart-sub">Pick any two of the 38 and read them side by side.</p>
+        <div class="compare-pickers">
+          <label>Province A
+            <select id="compareA" aria-label="First province to compare"></select>
+          </label>
+          <label>Province B
+            <select id="compareB" aria-label="Second province to compare"></select>
+          </label>
+        </div>
+        <table class="compare-table">
+          <caption>Head-to-head comparison, mid-2025</caption>
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col" id="compareHeadA">—</th><th scope="col" id="compareHeadB">—</th></tr>
+          </thead>
+          <tbody id="compareTableBody"></tbody>
+        </table>
+        <p class="source-note">Source: BPS-Statistics Indonesia, mid-2025 provincial estimates.</p>
       </div>
       <div class="chart-card">
         <h3>Where people live</h3>
@@ -131,7 +174,7 @@
       </div>
       <div class="table-scroll">
         <table id="provinceTable">
-          <caption>Ten largest provinces — population, share and density</caption>
+          <caption>All 38 provinces — population, share, density and growth, mid-2025</caption>
           <thead>
             <tr>
               <th scope="col"><button type="button" data-sort="name">Province</button></th>
@@ -140,12 +183,13 @@
               <th scope="col"><button type="button" data-sort="population">Population (mid-2025)</button></th>
               <th scope="col"><button type="button" data-sort="share">Share of Indonesia</button></th>
               <th scope="col"><button type="button" data-sort="density">Density (per km&sup2;)</button></th>
+              <th scope="col"><button type="button" data-sort="growth">Growth (%/yr)</button></th>
             </tr>
           </thead>
           <tbody id="provinceTableBody"></tbody>
         </table>
       </div>
-      <p class="source-note">Source: BPS-Statistics Indonesia, mid-year provincial estimates, 2025. Shares are of the 2025 national mid-year population of 284.4 million.</p>
+      <p class="source-note">Source: BPS-Statistics Indonesia, Indonesia Population Projection 2020–2050, mid-year 2025. Shares are of the 2025 national mid-year population of 284.4 million; growth is the average annual rate 2020–2025.</p>
     </div>
   </section>
 
@@ -197,6 +241,44 @@
     <div class="fact-grid" id="povertyFacts"></div>
   </section>
 
+  <section class="wrap" id="tools">
+    <div class="section-head">
+      <h2>Tools</h2>
+      <p>Do something with the numbers, not just read them.</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>What is my rupiah worth now?</h3>
+        <p class="chart-sub">A purchasing-power calculator from the inflation series on this page.</p>
+        <div class="calc-form">
+          <label>Amount (rupiah)
+            <input type="number" id="calcAmount" value="100000" min="1000" step="1000" inputmode="numeric">
+          </label>
+          <label>From year
+            <select id="calcFrom" aria-label="From year"></select>
+          </label>
+          <label>To year
+            <select id="calcTo" aria-label="To year"></select>
+          </label>
+          <button type="button" id="calcButton">Calculate</button>
+        </div>
+        <p class="calc-result" id="calcResult" aria-live="polite"></p>
+        <p class="source-note">Method: December year-on-year CPI inflation, chained year by year (BPS Consumer Price Index, 2015–2024). It answers what the same basket of goods costs — not a forecast, and it uses December inflation, not the annual average.</p>
+      </div>
+      <div class="chart-card">
+        <h3>How to read this page</h3>
+        <p class="chart-sub">Three things worth knowing before you quote a number from here.</p>
+        <dl class="fact-list">
+          <div><dt>Annual series end in 2024</dt><dd>2015–2024</dd></div>
+          <div><dt>Newer figures live under Latest releases</dt><dd>to Nov 2026</dd></div>
+          <div><dt>Provinces are mid-2025 projections</dt><dd>38 provinces</dd></div>
+        </dl>
+        <p class="chart-sub" style="margin-top:14px">Every figure names its publisher and its year. Where BPS and an international publisher disagree — for example the UN's 2024 population of 283.5 million against BPS's 281.6 million — this site uses the BPS figure and says so.</p>
+        <p class="source-note">Sources: BPS-Statistics Indonesia · World Bank · United Nations. See Data &amp; sources below for the full list.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap" id="sources">
     <div class="section-head">
       <h2>Data &amp; sources</h2>
@@ -233,7 +315,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p><strong>Indonesia in Numbers</strong> — national statistics, plainly presented.</p>
-    <p>Sources: BPS-Statistics Indonesia &middot; World Bank, World Development Indicators &middot; United Nations World Population Prospects 2024 &middot; CIA World Factbook &middot; IZA World of Labour &middot; CEPII BACI. Last updated 28 November 2026. Figures are as published by their sources and may be revised.</p>
+    <p>Sources: BPS-Statistics Indonesia &middot; World Bank, World Development Indicators &middot; United Nations World Population Prospects 2024 &middot; CIA World Factbook &middot; IZA World of Labour &middot; CEPII BACI. Last updated 29 November 2026. Figures are as published by their sources and may be revised.</p>
   </div>
 </footer>
 
