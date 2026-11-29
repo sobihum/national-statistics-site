@@ -282,3 +282,32 @@ export const DATASETS = [
   { dataset: "Latest releases (poverty, jobs, growth, HDI, inequality)", coverage: "2025-2026", source: "BPS-Statistics Indonesia", detail: "Poverty March 2026 8.07%; unemployment August 2026 4.75%; GDP growth Q3 2026 5.47% year-on-year; HDI 2026 76.59; Gini ratio September 2025 0.363." },
   { dataset: "GRDP per capita by province", coverage: "2024", source: "BPS-Statistics Indonesia", detail: "Current prices; 2024 is preliminary in the BPS release." },
 ];
+// ---------------------------------------------------------------------------
+// Catatan dokumentasi v2 — Indonesia in Numbers
+// ---------------------------------------------------------------------------
+// File ini menyimpan dan menyusun seluruh data yang dipakai entri v2.
+// Ia adalah sumber angka untuk peta tile 38 provinsi, tabel, grafik,
+// komparator, dan kalkulator, sehingga konsistensi angka terjaga.
+// Data penduduk tiap provinsi mengacu pada angka BPS pertengahan 2025,
+// dengan total nasional sekitar 284,4 juta jiwa.
+// Strip rilis terbaru mengambil angka dari kumpulan ini: PDB kuartal
+// III 2026 tumbuh 5,47 persen year-on-year, kemiskinan Maret 2026
+// sebesar 8,07 persen, pengangguran Agustus 2026 sebesar 4,75 persen,
+// IPM 2026 sebesar 76,59, dan Gini September 2025 sebesar 0,363.
+// Delapan kartu headline menampilkan indikator pilihan yang datanya
+// dirangkum dari struktur yang didefinisikan di sini.
+// Pencarian global mengandalkan daftar nama dan label yang tersimpan
+// di sini, sehingga hasil pencarian selalu selaras dengan data.
+// Tabel 38 provinsi beserta kolom pertumbuhannya dibaca dari susunan
+// ini, termasuk urutan provinsi dan nilai tiap kolomnya.
+// Komparator head-to-head antar provinsi mengambil dua entri dari
+// kumpulan yang sama, sehingga perbandingan memakai basis yang identik.
+// Kalkulator daya beli rupiah memakai deret penyesuai nilai uang yang
+// disimpan di sini, dengan patokan Rp 100.000 tahun 2015 setara dengan
+// Rp 128.793 tahun 2024.
+// Penataan data dibuat eksplisit dan mudah ditelusuri, agar angka yang
+// tampil di satu bagian tidak berbeda dengan angka di bagian lain.
+// Perubahan angka di masa depan cukup dilakukan pada kumpulan ini,
+// tanpa harus menyentuh logika tampilan di file lain.
+// Seluruh isi file ini bersifat lokal dan statis, sesuai sifat situs
+// yang tidak mengambil data dari jaringan saat berjalan.

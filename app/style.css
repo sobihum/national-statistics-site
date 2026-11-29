@@ -436,3 +436,33 @@ th button.sorted { color: var(--teal); text-decoration: underline; }
   .tile-value { display: none; }
   .calc-form { grid-template-columns: 1fr; }
 }
+/* ---------------------------------------------------------------------------
+   Catatan dokumentasi v2 — Indonesia in Numbers
+   ---------------------------------------------------------------------------
+   Lembar gaya ini mengatur seluruh tampilan visual entri v2, dari tata
+   letak halaman sampai warna, tipografi, dan jarak antar elemen.
+   Peta tile 38 provinsi diberi gaya ubin yang rapi dan mudah dibedakan,
+   dengan keadaan sorotan saat pengguna mengarahkan kursor atau memilih.
+   Angka penduduk dari data BPS pertengahan 2025, dengan total nasional
+   sekitar 284,4 juta jiwa, ditampilkan dengan hierarki tipografi yang
+   membuat angka besar mudah dibaca sekilas.
+   Strip rilis terbaru ditata sebagai deretan ringkas yang memuat PDB
+   kuartal III 2026 tumbuh 5,47 persen year-on-year, kemiskinan Maret
+   2026 sebesar 8,07 persen, pengangguran Agustus 2026 sebesar 4,75
+   persen, IPM 2026 sebesar 76,59, dan Gini September 2025 sebesar 0,363.
+   Delapan kartu headline memakai kisi yang seimbang, supaya tiap kartu
+   mendapat ruang yang sama dan tidak ada yang terpotong.
+   Kotak pencarian global diberi gaya yang menonjol namun tetap selaras
+   dengan kepala halaman, termasuk tampilan hasil yang muncul di bawahnya.
+   Tabel 38 provinsi beserta kolom pertumbuhannya ditata dengan baris
+   bergaris halus, perataan angka yang konsisten, dan sorotan baris aktif.
+   Komparator head-to-head antar provinsi memakai dua kolom berdampingan
+   yang sejajar, sehingga selisih antar provinsi mudah dibandingkan.
+   Kalkulator daya beli rupiah, dengan acuan Rp 100.000 tahun 2015
+   setara Rp 128.793 tahun 2024, diberi panel yang jelas antara masukan
+   dan hasil perhitungannya.
+   Perbaikan navigasi ponsel menjadi fokus khusus di sini: menu pada
+   layar sempit ditata ulang agar tidak terpotong dan tetap mudah ditekan.
+   Aturan responsif memastikan seluruh bagian menyesuaikan lebar layar,
+   dari ponsel sampai desktop, tanpa mengorbankan keterbacaan.
+   --------------------------------------------------------------------------- */

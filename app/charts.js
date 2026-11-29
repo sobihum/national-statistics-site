@@ -162,3 +162,33 @@ export function sparkline(values, colour) {
   const c = colour || PALETTE.teal;
   return `<svg viewBox="0 0 ${W} ${H}" width="120" height="36" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(years.length - 1)}" cy="${y(vals[vals.length - 1])}" r="3" fill="${c}"/></svg>`;
 }
+// ---------------------------------------------------------------------------
+// Catatan dokumentasi v2 — Indonesia in Numbers
+// ---------------------------------------------------------------------------
+// File ini menangani penyajian grafik dan visualisasi data entri v2.
+// Ia mengubah angka mentah menjadi bentuk visual yang mudah dibaca,
+// melengkapi tabel dan kartu angka yang ada di bagian lain situs.
+// Peta tile 38 provinsi didukung visualisasi dari sini, dengan skala
+// warna dan ukuran yang mencerminkan besaran tiap provinsi.
+// Angka penduduk yang divisualisasikan berasal dari data BPS
+// pertengahan 2025, dengan total nasional sekitar 284,4 juta jiwa.
+// Strip rilis terbaru ikut divisualisasikan, antara lain PDB kuartal
+// III 2026 yang tumbuh 5,47 persen year-on-year, kemiskinan Maret 2026
+// sebesar 8,07 persen, pengangguran Agustus 2026 sebesar 4,75 persen,
+// IPM 2026 sebesar 76,59, dan Gini September 2025 sebesar 0,363.
+// Delapan kartu headline dilengkapi penanda visual kecil yang membantu
+// pembaca membedakan arah tren tiap indikator.
+// Pencarian global terhubung dengan grafik, sehingga provinsi yang
+// ditemukan bisa langsung disorot pada visualisasinya.
+// Tabel 38 provinsi beserta kolom pertumbuhannya dilengkapi grafik
+// batang atau garis yang memperjelas perbedaan antar provinsi.
+// Komparator head-to-head antar provinsi memakai grafik berdampingan,
+// sehingga dua provinsi bisa dibandingkan secara visual, bukan hanya
+// lewat angka.
+// Kalkulator daya beli rupiah divisualisasikan hasilnya, dengan acuan
+// Rp 100.000 tahun 2015 setara dengan Rp 128.793 tahun 2024, agar
+// perubahan nilai uang terasa lebih nyata.
+// Grafik dibuat responsif dan tetap terbaca pada layar ponsel, sejalan
+// dengan perbaikan navigasi ponsel pada entri v2 ini.
+// Semua gambar grafik digambar di sisi klien dari data lokal, tanpa
+// memuat pustaka atau aset grafik dari jaringan luar.

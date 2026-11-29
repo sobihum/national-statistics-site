@@ -559,3 +559,31 @@ function init() {
 }
 
 init();
+// ---------------------------------------------------------------------------
+// Catatan dokumentasi v2 — Indonesia in Numbers
+// ---------------------------------------------------------------------------
+// File ini memegang logika interaksi di sisi klien untuk entri v2.
+// Ia mengatur apa yang terjadi ketika pengguna mengeklik, mengetik di
+// kotak pencarian, memilih provinsi, atau berpindah antar bagian situs.
+// Peta tile 38 provinsi dihidupkan dari sini: tiap ubin merespons
+// klik dan sorotan, lalu menampilkan detail provinsi yang dipilih.
+// Angka penduduk yang dipakai berasal dari data BPS pertengahan 2025,
+// dengan total nasional sekitar 284,4 juta jiwa sebagai konteks.
+// Strip rilis terbaru dikendalikan dari sini, mencakup PDB kuartal III
+// 2026 yang tumbuh 5,47 persen year-on-year, kemiskinan Maret 2026
+// sebesar 8,07 persen, pengangguran Agustus 2026 sebesar 4,75 persen,
+// IPM 2026 sebesar 76,59, dan Gini September 2025 sebesar 0,363.
+// Delapan kartu headline diperbarui dan ditautkan ke bagian detailnya,
+// sehingga kartu bukan sekadar pajangan melainkan pintu masuk.
+// Pencarian global dijalankan di sini: ketikan pengguna dicocokkan
+// dengan nama provinsi dan indikator, lalu hasilnya ditampilkan cepat.
+// Tabel 38 provinsi beserta kolom pertumbuhannya dibuat interaktif,
+// termasuk pengurutan dan penyorotan baris yang sedang dilihat.
+// Komparator head-to-head antar provinsi dikelola dari sini, mulai dari
+// pemilihan dua provinsi sampai penyajian selisihnya berdampingan.
+// Kalkulator daya beli rupiah juga dihitung di sini, memakai acuan
+// bahwa Rp 100.000 tahun 2015 setara dengan Rp 128.793 tahun 2024.
+// Perbaikan navigasi ponsel diterapkan pada sisi ini, agar menu kecil
+// bisa dibuka dan ditutup dengan lancar tanpa menutupi konten.
+// Semua perilaku di atas berjalan sepenuhnya di peramban, memakai data
+// lokal yang sudah tersedia, tanpa permintaan jaringan tambahan.
